@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炭火焼肉 和牛亭 | A5黒毛和牛 福岡市中央区 個室完備</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wagyu: {
+              black:   '#1a1a1a',
+              dark:    '#111111',
+              deeper:  '#0d0d0d',
+              card:    '#222222',
+              border:  '#333333',
+              gold:    '#c9a84c',
+              goldLight:'#e0c472',
+              goldDim: '#a07c30',
+              cream:   '#f5f0e8',
+              muted:   '#888888',
+              mutedLight:'#aaaaaa',
+            }
+          },
+          fontFamily: {
+            sans:  ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            mincho:['"Shippori Mincho"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #1a1a1a; color: #f5f0e8; font-family: 'Noto Sans JP', sans-serif; }
+    .font-mincho { font-family: 'Shippori Mincho', serif; }
+
+    /* Gold gradient text */
+    .text-gold-grad {
+      background: linear-gradient(135deg, #e0c472 0%, #c9a84c 50%, #a07c30 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Section labels */
+    .sec-en {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      font-weight: 500;
+    }
+    .sec-ja {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 600;
+      color: #f5f0e8;
+    }
+    .gold-bar {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, #c9a84c, transparent);
+      display: block;
+      margin: 14px auto 0;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #e0c472, #c9a84c, #a07c30);
+      color: #1a1a1a;
+      padding: 14px 44px;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .12em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(201,168,76,.25);
+    }
+    .btn-gold:hover { opacity: .88; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,.35); }
+    .btn-outline-gold {
+      display: inline-block;
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      padding: 13px 40px;
+      font-weight: 500;
+      font-size: .9rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all .2s;
+    }
+    .btn-outline-gold:hover { background: #c9a84c; color: #1a1a1a; }
+
+    /* Cards */
+    .dark-card {
+      background: #222222;
+      border: 1px solid #333333;
+      border-radius: 4px;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .dark-card:hover {
+      border-color: #c9a84c;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(201,168,76,.12);
+    }
+
+    /* Divider ornament */
+    .ornament {
+      display: flex; align-items: center; gap: 12px;
+      color: #c9a84c; font-size: .7rem; letter-spacing: .3em;
+    }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #c9a84c55);
+    }
+    .ornament::after { background: linear-gradient(90deg, #c9a84c55, transparent); }
+
+    /* Nav */
+    .nav-link { font-size: .75rem; letter-spacing: .1em; color: #aaa; text-decoration: none; transition: color .2s; }
+    .nav-link:hover { color: #c9a84c; }
+
+    /* Hero overlay */
+    .hero-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(17,17,17,.9) 0%,
+        rgba(17,17,17,.7) 40%,
+        rgba(17,17,17,.2) 100%
+      );
+    }
+
+    /* Parallax-like image grain texture overlay */
+    .grain::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .5;
+    }
+
+    /* Course badge */
+    .course-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #e0c472, #c9a84c);
+      color: #1a1a1a;
+      font-size: .6rem; font-weight: 700; letter-spacing: .15em;
+      padding: 4px 16px; border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* Scroll offset */
+    section[id] { scroll-margin-top: 64px; }
+
+    /* Shimmer animation for gold elements */
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #c9a84c 0%, #f0dc90 40%, #c9a84c 60%, #a07c30 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up   { animation: fadeUp .8s ease both; }
+    .fade-up-1 { animation: fadeUp .8s .15s ease both; }
+    .fade-up-2 { animation: fadeUp .8s .30s ease both; }
+
+    /* Testimonial quote */
+    .quote-bg { position: relative; }
+    .quote-bg::before {
+      content: '\201C';
+      position: absolute; top: -8px; left: 12px;
+      font-size: 5rem; line-height: 1;
+      color: #c9a84c; opacity: .15;
+      font-family: serif;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ===== HEADER ===== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-wagyu-deeper/95 backdrop-blur border-b border-wagyu-border">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <a href="#hero" class="flex flex-col leading-tight">
+      <span class="font-mincho text-wagyu-gold text-xs tracking-[.35em]">炭火焼肉</span>
+      <span class="font-mincho text-wagyu-cream text-xl tracking-[.2em] font-semibold">和牛亭</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7">
+      <a href="#commitment" class="nav-link">こだわり</a>
+      <a href="#courses"    class="nav-link">コース</a>
+      <a href="#menu"       class="nav-link">メニュー</a>
+      <a href="#rooms"      class="nav-link">個室</a>
+      <a href="#reviews"    class="nav-link">お客様の声</a>
+      <a href="#access"     class="nav-link">アクセス</a>
+    </nav>
+    <a href="#cta" class="btn-gold text-xs py-2.5 px-5 tracking-widest">ご予約</a>
+  </div>
+</header>
+
+
+<!-- ===== HERO ===== -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-16">
+  <!-- BG image -->
+  <div class="absolute inset-0">
+    <img src="https://placehold.co/1600x900/111111/c9a84c?text=A5黒毛和牛+炭火焼肉"
+         alt="和牛の炭火焼き" class="w-full h-full object-cover opacity-60">
+    <div class="hero-overlay absolute inset-0"></div>
+    <!-- bottom vignette -->
+    <div class="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-wagyu-black to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-32 md:py-0 w-full">
+    <div class="max-w-lg fade-up">
+      <p class="sec-en mb-5 block">Sumiyaki Wagyu-tei · Fukuoka</p>
+      <h1 class="font-mincho text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight text-wagyu-cream mb-4">
+        至福の一皿を、<br>
+        <span class="shimmer-text">あなたに。</span>
+      </h1>
+      <div class="ornament my-6 text-xs tracking-widest">A5ランク黒毛和牛 産地直送</div>
+      <p class="text-wagyu-mutedLight text-sm md:text-base leading-loose mb-10">
+        福岡が誇る厳選A5黒毛和牛を、<br>
+        炭火の旨みとともにご堪能ください。<br>
+        完全個室で、特別なひとときを。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#cta"     class="btn-gold text-center tracking-widest">ご予約はこちら</a>
+        <a href="#courses" class="btn-outline-gold text-center tracking-widest">コースを見る</a>
+      </div>
+      <p class="mt-4 text-xs text-wagyu-muted">完全予約制・個室完備 ／ 接待・記念日・ご会食</p>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-wagyu-gold opacity-60">
+    <span class="text-xs tracking-[.25em]">SCROLL</span>
+    <span class="block w-px h-8 bg-gradient-to-b from-wagyu-gold to-transparent"></span>
+  </div>
+</section>
+
+
+<!-- ===== COMMITMENT ===== -->
+<section id="commitment" class="py-24 bg-wagyu-black relative overflow-hidden">
+  <!-- BG decoration -->
+  <div class="absolute top-0 left-0 w-96 h-96 rounded-full bg-wagyu-gold/3 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-wagyu-gold/3 translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Commitment</p>
+      <h2 class="sec-ja">三つのこだわり</h2>
+      <span class="gold-bar"></span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Commitment 1 -->
+      <div class="dark-card p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-wagyu-gold to-transparent"></div>
+        <div class="text-3xl mb-5 text-wagyu-gold"><i class="fas fa-drumstick-bite"></i></div>
+        <p class="text-wagyu-gold text-xs tracking-[.2em] mb-2">MEAT QUALITY</p>
+        <h3 class="font-mincho text-xl font-semibold text-wagyu-cream mb-4">A5ランク黒毛和牛<br>産地直送</h3>
+        <div class="w-8 h-px bg-wagyu-gold/40 mx-auto mb-4"></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose">
+          宮崎・鹿児島の厳選農家から直送。脂のとろける旨み、
+          繊維のやわらかさ、そして深い甘み。格付け最高位A5のみを提供します。
+        </p>
+      </div>
+
+      <!-- Commitment 2 -->
+      <div class="dark-card p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-wagyu-gold to-transparent"></div>
+        <div class="text-3xl mb-5 text-wagyu-gold"><i class="fas fa-fire"></i></div>
+        <p class="text-wagyu-gold text-xs tracking-[.2em] mb-2">COOKING</p>
+        <h3 class="font-mincho text-xl font-semibold text-wagyu-cream mb-4">備長炭で焼く<br>極上の香り</h3>
+        <div class="w-8 h-px bg-wagyu-gold/40 mx-auto mb-4"></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose">
+          紀州産備長炭の遠赤外線が、肉の中心まで均一に熱を通す。
+          炭の薫香と肉汁が絡み合う瞬間こそが、和牛亭ならではの体験です。
+        </p>
+      </div>
+
+      <!-- Commitment 3 -->
+      <div class="dark-card p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-wagyu-gold to-transparent"></div>
+        <div class="text-3xl mb-5 text-wagyu-gold"><i class="fas fa-concierge-bell"></i></div>
+        <p class="text-wagyu-gold text-xs tracking-[.2em] mb-2">HOSPITALITY</p>
+        <h3 class="font-mincho text-xl font-semibold text-wagyu-cream mb-4">細やかな<br>おもてなし</h3>
+        <div class="w-8 h-px bg-wagyu-gold/40 mx-auto mb-4"></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose">
+          個室専任スタッフが焼き加減を最適なタイミングでご案内。
+          記念日・接待など特別なシーンに合わせたおもてなしをご提供します。
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== COURSES ===== -->
+<section id="courses" class="py-24 bg-wagyu-dark">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Course Menu</p>
+      <h2 class="sec-ja">おすすめコース</h2>
+      <span class="gold-bar"></span>
+      <p class="mt-6 text-wagyu-muted text-xs tracking-wider">全コース要予約・2名様より承ります</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Standard Course -->
+      <div class="dark-card relative pt-10 overflow-visible flex flex-col">
+        <div class="course-badge">スタンダード</div>
+        <div class="overflow-hidden">
+          <img src="https://placehold.co/480x280/222222/c9a84c?text=Standard+Course"
+               alt="スタンダードコース" class="w-full h-44 object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-mincho text-wagyu-cream text-lg font-semibold">和牛コース</h3>
+            <span class="text-wagyu-gold font-bold text-xl">¥8,800</span>
+          </div>
+          <p class="text-wagyu-muted text-xs mb-4">お一人様（税込・サービス料別）</p>
+          <div class="w-full h-px bg-wagyu-border mb-4"></div>
+          <ul class="text-wagyu-mutedLight text-xs space-y-1.5 flex-1">
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>前菜盛り合わせ</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>A5黒毛和牛 4種（計150g）</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>野菜盛り合わせ</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>冷麺またはライス</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>デザート</li>
+          </ul>
+          <a href="#cta" class="btn-outline-gold text-center text-xs tracking-widest mt-6">このコースを予約</a>
+        </div>
+      </div>
+
+      <!-- Premium Course -->
+      <div class="relative pt-10 overflow-visible flex flex-col" style="background:#222;border:1px solid #c9a84c;border-radius:4px;box-shadow:0 0 40px rgba(201,168,76,.15);">
+        <div class="course-badge" style="background:linear-gradient(135deg,#e0c472,#c9a84c);">人気No.1</div>
+        <!-- top highlight -->
+        <div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-wagyu-gold to-transparent"></div>
+        <div class="overflow-hidden">
+          <img src="https://placehold.co/480x280/2a2a1a/c9a84c?text=Premium+Course"
+               alt="プレミアムコース" class="w-full h-44 object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-mincho text-wagyu-cream text-lg font-semibold">プレミアムコース</h3>
+            <span class="text-wagyu-gold font-bold text-xl">¥13,200</span>
+          </div>
+          <p class="text-wagyu-muted text-xs mb-4">お一人様（税込・サービス料別）</p>
+          <div class="w-full h-px bg-wagyu-border mb-4"></div>
+          <ul class="text-wagyu-mutedLight text-xs space-y-1.5 flex-1">
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>特選前菜盛り合わせ</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>A5黒毛和牛 6種（計220g）</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>生食用ユッケ</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>焼き野菜・キムチ盛り</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>クッパまたは冷麺</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>特製デザートプレート</li>
+          </ul>
+          <a href="#cta" class="btn-gold text-center text-xs tracking-widest mt-6">このコースを予約</a>
+        </div>
+      </div>
+
+      <!-- Special Course -->
+      <div class="dark-card relative pt-10 overflow-visible flex flex-col">
+        <div class="course-badge">最高級</div>
+        <div class="overflow-hidden">
+          <img src="https://placehold.co/480x280/1e1e1e/c9a84c?text=Special+Course"
+               alt="スペシャルコース" class="w-full h-44 object-cover opacity-90 hover:scale-105 transition-transform duration-500">
+        </div>
+        <div class="p-7 flex flex-col flex-1">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="font-mincho text-wagyu-cream text-lg font-semibold">極上おまかせ</h3>
+            <span class="text-wagyu-gold font-bold text-xl">¥19,800</span>
+          </div>
+          <p class="text-wagyu-muted text-xs mb-4">お一人様（税込・サービス料別）</p>
+          <div class="w-full h-px bg-wagyu-border mb-4"></div>
+          <ul class="text-wagyu-mutedLight text-xs space-y-1.5 flex-1">
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>料理長おまかせ前菜</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>A5和牛 希少部位8種（計300g）</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>和牛握り寿司（3貫）</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>和牛入りスープ</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>〆の逸品（季節により変更）</li>
+            <li class="flex gap-2"><i class="fas fa-gem text-wagyu-gold text-xs"></i>デザートプレート・サービス</li>
+          </ul>
+          <a href="#cta" class="btn-outline-gold text-center text-xs tracking-widest mt-6">このコースを予約</a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-center text-wagyu-muted text-xs mt-8">
+      ※ お子様コース・ハーフコースもご用意しております。詳細はお問い合わせください。
+    </p>
+  </div>
+</section>
+
+
+<!-- ===== MENU HIGHLIGHT ===== -->
+<section id="menu" class="py-24 bg-wagyu-black">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Menu Highlight</p>
+      <h2 class="sec-ja">逸品メニュー</h2>
+      <span class="gold-bar"></span>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/1a1a1a/c9a84c?text=特上カルビ"
+             alt="特上カルビ" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">特上カルビ</p>
+          <p class="text-wagyu-gold text-xs">¥3,300〜</p>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/1e1a14/c9a84c?text=A5ロース"
+             alt="A5ロース" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">A5ロース</p>
+          <p class="text-wagyu-gold text-xs">¥2,750〜</p>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/141414/c9a84c?text=和牛タン塩"
+             alt="和牛タン塩" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">和牛タン塩</p>
+          <p class="text-wagyu-gold text-xs">¥1,980〜</p>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/1a1a14/c9a84c?text=ざぶとんステーキ"
+             alt="ざぶとんステーキ" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">ざぶとんステーキ</p>
+          <p class="text-wagyu-gold text-xs">¥4,400〜</p>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/1e1e1e/c9a84c?text=和牛ユッケ"
+             alt="和牛ユッケ" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">和牛ユッケ</p>
+          <p class="text-wagyu-gold text-xs">¥1,650〜</p>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/480x360/161616/c9a84c?text=シャトーブリアン"
+             alt="シャトーブリアン" class="w-full h-40 md:h-52 object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-3">
+          <p class="font-mincho text-wagyu-cream text-sm font-semibold">シャトーブリアン</p>
+          <p class="text-wagyu-gold text-xs">時価</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== PRIVATE ROOMS ===== -->
+<section id="rooms" class="py-24 bg-wagyu-dark">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Private Room</p>
+      <h2 class="sec-ja">個室のご案内</h2>
+      <span class="gold-bar"></span>
+      <p class="mt-6 text-wagyu-muted text-xs leading-loose tracking-wide">
+        全席完全個室。接待・記念日・ご家族での特別な食事に。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- 2-person -->
+      <div class="dark-card overflow-hidden flex flex-col">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/480x300/1a1a1a/c9a84c?text=2名個室"
+               alt="2名用個室" class="w-full h-48 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500">
+          <div class="absolute top-3 left-3 bg-wagyu-gold/90 text-wagyu-black text-xs font-bold px-3 py-1 tracking-wider">2名用</div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-mincho text-wagyu-cream text-lg font-semibold mb-2">縁 -enishi-</h3>
+          <p class="text-wagyu-gold text-xs tracking-wider mb-3">カップル・ご夫婦・記念日に</p>
+          <div class="w-full h-px bg-wagyu-border mb-3"></div>
+          <p class="text-wagyu-mutedLight text-xs leading-loose">
+            記念日サプライズのデコレーションにも対応。
+            二人だけの極上時間をお過ごしください。
+            花束・ケーキのご手配も承ります。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs border border-wagyu-gold/40 text-wagyu-gold px-2 py-0.5 rounded-sm">記念日対応</span>
+            <span class="text-xs border border-wagyu-border text-wagyu-muted px-2 py-0.5 rounded-sm">完全個室</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-person -->
+      <div class="dark-card overflow-hidden flex flex-col">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/480x300/1e1e1e/c9a84c?text=4名個室"
+               alt="4名用個室" class="w-full h-48 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500">
+          <div class="absolute top-3 left-3 bg-wagyu-gold/90 text-wagyu-black text-xs font-bold px-3 py-1 tracking-wider">4名用</div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-mincho text-wagyu-cream text-lg font-semibold mb-2">燦 -san-</h3>
+          <p class="text-wagyu-gold text-xs tracking-wider mb-3">接待・小グループに最適</p>
+          <div class="w-full h-px bg-wagyu-border mb-3"></div>
+          <p class="text-wagyu-mutedLight text-xs leading-loose">
+            ビジネス接待から友人とのお食事まで幅広くご利用いただけます。
+            プロジェクター・音響設備のご相談も可能です。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs border border-wagyu-gold/40 text-wagyu-gold px-2 py-0.5 rounded-sm">接待向き</span>
+            <span class="text-xs border border-wagyu-border text-wagyu-muted px-2 py-0.5 rounded-sm">完全個室</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-person -->
+      <div class="dark-card overflow-hidden flex flex-col">
+        <div class="relative overflow-hidden">
+          <img src="https://placehold.co/480x300/161616/c9a84c?text=8名個室"
+               alt="8名用個室" class="w-full h-48 object-cover opacity-80 hover:opacity-100 hover:scale-105 transition-all duration-500">
+          <div class="absolute top-3 left-3 bg-wagyu-gold/90 text-wagyu-black text-xs font-bold px-3 py-1 tracking-wider">8名用</div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-mincho text-wagyu-cream text-lg font-semibold mb-2">凛 -rin-</h3>
+          <p class="text-wagyu-gold text-xs tracking-wider mb-3">会食・宴会・顔合わせに</p>
+          <div class="w-full h-px bg-wagyu-border mb-3"></div>
+          <p class="text-wagyu-mutedLight text-xs leading-loose">
+            最大8名様まで対応の広間個室。
+            会食・顔合わせ・歓送迎会など、格式ある場に相応しい
+            和の趣を大切にした空間です。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="text-xs border border-wagyu-gold/40 text-wagyu-gold px-2 py-0.5 rounded-sm">会食・宴会</span>
+            <span class="text-xs border border-wagyu-border text-wagyu-muted px-2 py-0.5 rounded-sm">完全個室</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-center text-wagyu-muted text-xs mt-8">
+      ※ 各個室の詳細・空き状況はお電話または予約フォームよりご確認ください。
+    </p>
+  </div>
+</section>
+
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews" class="py-24 bg-wagyu-black">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Voices</p>
+      <h2 class="sec-ja">お客様の声</h2>
+      <span class="gold-bar"></span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="dark-card p-8 quote-bg relative">
+        <div class="flex gap-0.5 mb-5"><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose mb-6">
+          大切な取引先との接待に利用しました。完全個室で話がしやすく、
+          料理のクオリティと説明も丁寧で、先方からも「素晴らしいお店だ」と
+          大好評でした。次の接待もここと決めています。
+        </p>
+        <div class="flex items-center gap-3 pt-5 border-t border-wagyu-border">
+          <img src="https://placehold.co/48x48/222222/c9a84c?text=T"
+               alt="T.Kさん" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <p class="text-wagyu-cream text-sm font-medium">T.K さん</p>
+            <p class="text-wagyu-muted text-xs">50代・男性・会社役員</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-card p-8 quote-bg relative" style="border-color:#c9a84c55;">
+        <div class="flex gap-0.5 mb-5"><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose mb-6">
+          結婚記念日に夫と利用しました。デコレーションをお願いしたら
+          サプライズで素敵に演出してくださり感動しました。
+          お肉はもちろん最高で、口の中でとろける体験をしました。
+        </p>
+        <div class="flex items-center gap-3 pt-5 border-t border-wagyu-border">
+          <img src="https://placehold.co/48x48/2a2a1a/c9a84c?text=M"
+               alt="M.Sさん" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <p class="text-wagyu-cream text-sm font-medium">M.S さん</p>
+            <p class="text-wagyu-muted text-xs">40代・女性</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-card p-8 quote-bg relative">
+        <div class="flex gap-0.5 mb-5"><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i><i class="fas fa-star" style="color:#c9a84c"></i></div>
+        <p class="text-wagyu-mutedLight text-xs leading-loose mb-6">
+          父の古希祝いに家族8名で個室を利用しました。スタッフの対応が
+          細やかで、父も喜んでいました。A5和牛の美味しさはもちろん、
+          お酒の選択肢も豊富で全員大満足の夜でした。
+        </p>
+        <div class="flex items-center gap-3 pt-5 border-t border-wagyu-border">
+          <img src="https://placehold.co/48x48/1e1e1e/c9a84c?text=R"
+               alt="R.Nさん" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <p class="text-wagyu-cream text-sm font-medium">R.N さん</p>
+            <p class="text-wagyu-muted text-xs">40代・男性</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== ACCESS ===== -->
+<section id="access" class="py-24 bg-wagyu-dark">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="sec-en mb-3">Access</p>
+      <h2 class="sec-ja">アクセス・営業時間</h2>
+      <span class="gold-bar"></span>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-8 items-start">
+      <!-- Map -->
+      <div class="w-full md:w-1/2 flex-shrink-0 rounded-sm overflow-hidden border border-wagyu-border">
+        <img src="https://placehold.co/640x420/111111/c9a84c?text=MAP+%7C+福岡市中央区"
+             alt="地図" class="w-full h-64 md:h-80 object-cover opacity-80">
+      </div>
+
+      <!-- Info -->
+      <div class="flex-1">
+        <div class="mb-6">
+          <p class="font-mincho text-2xl text-wagyu-cream font-semibold">炭火焼肉 和牛亭</p>
+          <p class="text-wagyu-gold text-xs tracking-widest mt-1">Sumiyaki Wagyu-tei</p>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">住所</span>
+            <span class="text-wagyu-mutedLight leading-relaxed text-xs">福岡県福岡市中央区天神○-○-○<br>○○ビル B1F</span>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">アクセス</span>
+            <span class="text-wagyu-mutedLight leading-relaxed text-xs">地下鉄空港線 天神駅 7番出口より徒歩3分<br>西鉄福岡（天神）駅より徒歩5分</span>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">営業時間</span>
+            <span class="text-wagyu-mutedLight text-xs">
+              <table class="border-collapse w-full">
+                <tbody>
+                  <tr><td class="pr-4 py-0.5">月〜金</td><td>17:00 〜 24:00（L.O. 23:00）</td></tr>
+                  <tr><td class="pr-4 py-0.5">土・日・祝</td><td>16:00 〜 24:00（L.O. 23:00）</td></tr>
+                  <tr class="text-wagyu-muted"><td class="pr-4 py-0.5">定休日</td><td>毎週火曜日</td></tr>
+                </tbody>
+              </table>
+            </span>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">TEL</span>
+            <span class="text-wagyu-mutedLight text-xs">
+              <a href="tel:0921234567" class="hover:text-wagyu-gold transition-colors underline underline-offset-2 text-sm font-medium">092-123-4567</a>
+            </span>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">予約</span>
+            <span class="text-wagyu-mutedLight text-xs">完全予約制・お電話またはWebにて承ります</span>
+          </div>
+          <div class="flex gap-4">
+            <span class="w-20 flex-shrink-0 text-wagyu-gold text-xs font-medium pt-0.5">駐車場</span>
+            <span class="text-wagyu-mutedLight text-xs">提携駐車場あり（2時間無料）</span>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <a href="#cta" class="btn-gold text-xs tracking-widest py-3">ご予約・お問い合わせ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CTA ===== -->
+<section id="cta" class="relative py-28 bg-wagyu-deeper overflow-hidden">
+  <!-- Gold lines decoration -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-wagyu-gold/40 to-transparent"></div>
+    <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-wagyu-gold/40 to-transparent"></div>
+    <div class="absolute top-1/2 left-0 w-64 h-64 rounded-full bg-wagyu-gold/4 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute top-1/2 right-0 w-64 h-64 rounded-full bg-wagyu-gold/4 translate-x-1/2 -translate-y-1/2"></div>
+  </div>
+
+  <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+    <p class="sec-en mb-5">Reservation</p>
+    <h2 class="font-mincho text-3xl md:text-4xl font-semibold text-wagyu-cream leading-tight mb-6">
+      特別なひとときを、<br>
+      <span class="shimmer-text">和牛亭</span>で。
+    </h2>
+    <p class="text-wagyu-mutedLight text-sm leading-loose mb-3">
+      接待・記念日・ご会食など、<br>
+      大切なシーンのご予約をお待ちしております。
+    </p>
+    <p class="text-wagyu-muted text-xs mb-10">完全予約制 ／ 2名様より ／ 個室必須の場合はお電話にてご相談ください</p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+      <a href="#" class="btn-gold text-center tracking-widest">Webご予約（24時間受付）</a>
+      <a href="tel:0921234567" class="btn-outline-gold text-center tracking-widest">
+        ☎ 092-123-4567
+      </a>
+    </div>
+
+    <div class="flex flex-col sm:flex-row justify-center gap-6 text-xs text-wagyu-muted">
+      <span><i class="fas fa-gem text-wagyu-gold mr-1"></i> 完全個室</span>
+      <span><i class="fas fa-gem text-wagyu-gold mr-1"></i> A5黒毛和牛</span>
+      <span><i class="fas fa-gem text-wagyu-gold mr-1"></i> 記念日対応</span>
+      <span><i class="fas fa-gem text-wagyu-gold mr-1"></i> 接待向き</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-wagyu-black border-t border-wagyu-border py-10">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+      <div>
+        <p class="font-mincho text-wagyu-gold text-xs tracking-[.3em] mb-0.5">炭火焼肉</p>
+        <p class="font-mincho text-wagyu-cream text-xl font-semibold tracking-[.2em]">和牛亭</p>
+        <p class="text-wagyu-muted text-xs mt-2">〒810-0001 福岡市中央区天神○-○-○ ○○ビルB1F</p>
+      </div>
+      <nav class="flex flex-wrap gap-5 text-xs">
+        <a href="#commitment" class="nav-link">こだわり</a>
+        <a href="#courses"    class="nav-link">コース</a>
+        <a href="#menu"       class="nav-link">メニュー</a>
+        <a href="#rooms"      class="nav-link">個室</a>
+        <a href="#reviews"    class="nav-link">お客様の声</a>
+        <a href="#access"     class="nav-link">アクセス</a>
+        <a href="#cta"        class="nav-link">ご予約</a>
+      </nav>
+    </div>
+    <div class="border-t border-wagyu-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-wagyu-muted">
+      <p>&copy; 2024 炭火焼肉 和牛亭. All rights reserved.</p>
+      <p>月〜金 17:00〜24:00 ／ 土日祝 16:00〜24:00 ／ 火曜定休</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
